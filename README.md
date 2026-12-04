@@ -134,6 +134,25 @@ The `next_hop`, `metric`, and `source` fields are optional. The metric applies
 to the individual route. `source` sets NetworkManager's `src` route attribute
 and selects the preferred source address for traffic using that route.
 
+### Automatic connection and default routes
+
+Control whether a connection activates automatically, its priority relative to
+other eligible connections, and whether it may provide a default route.
+
+```puppet
+networkmanager_connection { 'storage':
+  ensure               => present,
+  type                 => '802-3-ethernet',
+  device               => 'enp3s0',
+  ipv4_method          => manual,
+  ipv4_addresses       => ['192.0.2.2/30'],
+  ipv4_never_default   => true,
+  ipv6_never_default   => true,
+  autoconnect          => true,
+  autoconnect_priority => 100,
+}
+```
+
 ### IPv6 connection and routes
 
 ```puppet
